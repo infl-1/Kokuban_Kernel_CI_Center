@@ -240,7 +240,7 @@ jobs:
       - name: Download CI Core
         if: github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           ./scripts/fetch-ci-core.sh
 
@@ -254,7 +254,7 @@ jobs:
           ref: ${{ env.BRANCH_TARGET }}
           path: kernel_source
           submodules: recursive
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ github.token }}
 
       - name: Setup sccache
         uses: hendrikmuhs/ccache-action@v1.2.25
@@ -302,7 +302,7 @@ jobs:
 
       - name: Build and Release
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           if [[ "$PROJECT" == floral_sm8150 && -f kernel_source/ci/pixelos17.json ]]; then
